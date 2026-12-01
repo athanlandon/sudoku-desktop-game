@@ -14,6 +14,16 @@ import sudoku.model.solver.BacktrackingSudokuSolver;
 
 public class SudokuBoardTest {
 
+	//athans test.
+
+	@Test
+	void testEmptyBoardIsIncomplete() {
+		SudokuBoard sudokuBoard = new SudokuBoard(new BacktrackingSudokuSolver());
+
+		assertTrue(sudokuBoard.isValidSudoku());
+		assertFalse(sudokuBoard.checkEndGame());
+	}
+	
     @Test
     void testFillBoardCorrectness() {
         SudokuBoard sudokuBoard = new SudokuBoard(new BacktrackingSudokuSolver());
